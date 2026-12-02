@@ -1,7 +1,8 @@
 
-import { View, Text, StyleSheet, Pressable, ScrollView } from "react-native";
-
+import { useRouter } from 'expo-router';
+import { Pressable, ScrollView, StyleSheet, Text, View } from "react-native";
 export default function HomeScreen() {
+  const router = useRouter();
   return (
     <ScrollView style={styles.container}>
       <View style={styles.header}>
@@ -18,7 +19,8 @@ export default function HomeScreen() {
           Your ride. Your rules. Plan it. Build it. Visualize it.
         </Text>
 
-        <Pressable style={styles.createButton}>
+        <Pressable style={styles.createButton}
+          onPress={() => router.push('/vehicle-selection')}>
           <Text style={styles.buttonText}>+ CREATE A BUILD</Text>
         </Pressable>
       </View>
